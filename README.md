@@ -1,4 +1,4 @@
-# Portofolio Alya — Next.js + Payload CMS
+# Portofolio Davinc — Next.js + Payload CMS
 
 Website portofolio pribadi dengan **halaman admin** (`/admin`) untuk mengganti foto, teks, galeri, dan pengalaman **tanpa coding**.
 
