@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@theme {
+  --color-paper: #faf7f2;
+  --color-sand: #efe7da;
+  --color-ink: #12302a;
+  --color-ink-soft: #4a5a55;
+  --color-line: #e3dccf;
+  --color-teal: #1f5c50;
+  --color-clay: #c4673f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: var(--color-clay);
+    color: white;
+  }
+}
+
+/* Liquid metal button */
+@property --lm-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.liquid-metal {
+  background: conic-gradient(from var(--lm-angle), #6b7a77, #f4f1ea, #9aa6a3, #ffffff, #5c6966, #e6e0d4, #6b7a77);
+  animation: lm-spin 4s linear infinite;
+}
+.liquid-metal:hover {
+  animation-duration: 1.4s;
+}
+@keyframes lm-spin {
+  to {
+    --lm-angle: 360deg;
+  }
+}
+.liquid-metal-sheen {
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: lm-sheen 3.2s ease-in-out infinite;
+}
+@keyframes lm-sheen {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Polaroid line marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(var(--r));
+  }
+  50% {
+    transform: rotate(calc(var(--r) * -0.4));
+  }
+}
+.sway {
+  transform-origin: top center;
+  animation: sway 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-metal,
+  .liquid-metal-sheen,
+  .marquee,
+  .sway {
+    animation: none;
+  }
+}

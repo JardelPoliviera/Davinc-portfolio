@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+.env
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+*.log
+
+# Local data (SQLite database + uploaded photos)
+*.db
+*.db-journal
+/media/
